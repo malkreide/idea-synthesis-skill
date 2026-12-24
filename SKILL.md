@@ -127,7 +127,8 @@ Referenzlauf 04.10.2026 (Seed «Maieutic», Bildungskontext): 45 Einträge, 14 A
    - (c) erst dann `notion-ai-search` im Themen-Hub.
    Bis zu 3 Themen per SQL laden (Name, Typ, Fokus, Beschreibung, Anzahl Relationen). `Typ`
    «Hub» zuerst, dann «Subthema» (enger, oft treffender); «Tag» nur als Zusatzfilter. Fokus
-   «Archiv» ignorieren.
+   «Archiv» ignorieren. Fehlt das Feld `Typ` im Schema, es nicht abfragen und nach Fokus
+   «Kernthema» wählen.
    Hat der Seed mehrere Hubs, zeigt der **Primär-Hub** (falls vorhanden), welcher führt.
    Das Feld ist per SQL nicht lesbar. Prüfen über `mode: "rows"` mit einem Formel-Filter auf den Hub-Namen
    (`propertyType: "formula"`, `operator: "any"`, `resultFilter` vom Typ `text` mit
@@ -282,7 +283,7 @@ Modus 1 (Seed anreichern)** – so kann der Seed auf die neuen URLs verlinken.
   → Nächster Schritt eintragen und 🧩 Konzept **vorschlagen**, Wechsel nur auf Bestätigung.
 
 **Themen setzen (beide Modi):** 1–3 Einträge, die den Hauptbeitrag treffen, davon mindestens
-ein `Typ` Hub. Nicht alle Themen der kombinierten Quellen übernehmen. Ein Hub für
+ein `Typ` Hub (ohne Feld `Typ`: mindestens ein Thema mit Fokus «Kernthema»). Nicht alle Themen der kombinierten Quellen übernehmen. Ein Hub für
 KI-Evaluation passt nur, wenn die Idee selbst Modelle oder KI-Systeme prüft, nicht bei
 Wirkungsstudien im Unterricht. `Primär-Hub` rechnet sich danach selbst und wird nie
 geschrieben; wirkt er falsch, im Kurzbericht nennen.
