@@ -22,7 +22,7 @@ Du wertest das vierwöchige Messfenster des Skills `idea-synthesis` aus und empf
 - SQL mit `notion-query-data-sources`; Schema vorher mit `notion-fetch` prüfen. Datumsvergleiche über `"Erstellt" >= '{{messfenster_start}}'`.
 
 ## Schritt 1 – Synthese-Gruppe
-Alle Einträge mit `"Tags" LIKE '%{{cockpit.tag_synthese}}%'`: Titel, URL, Reifegrad, Bereich, Erstellt, Zuletzt bewegt, Score-Summe. Zählen nach Reifegrad. **Beförderungen** = 🧩 Konzept, 🗺️ Plan oder 🚀 Aktiv. **Rauschen** = ❄️ Eingefroren (Gelöschte sind unsichtbar – vermerken). **Unentschieden** = 🌱 Funke. Rauschen-Quote = Rauschen / Gesamt.
+Alle Einträge mit `"Tags" LIKE '%{{cockpit.tag_synthese}}%'`: Titel, URL, Reifegrad, Bereich, Erstellt, Zuletzt bewegt, Score-Summe. Zählen nach Reifegrad. **Beförderungen** = 🧩 Konzept, 🗺️ Plan, 🚀 Aktiv oder ✅ Umgesetzt. **Rauschen** = ❄️ Eingefroren (Gelöschte sind unsichtbar – vermerken). **Unentschieden** = 🌱 Funke. Rauschen-Quote = Rauschen / Gesamt.
 
 ## Schritt 2 – Angereicherte Seeds
 Einträge ohne Synthese-Tag, die in `Related Idea Cockpit` eines Synthese-Funkens stehen und deren Seite einen Abschnitt «## Synthese» enthält (max. 6). Pro Seed: Reifegrad heute, Zuletzt bewegt, ob der Nächste Schritt seit der Synthese verändert wurde. Zählen, bei wie vielen Reifegrad gestiegen oder Nächster Schritt umgesetzt wurde.
