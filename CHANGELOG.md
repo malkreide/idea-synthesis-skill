@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Section «Scheduled operation» in both READMEs
 
 ### Changed
+- `SKILL.md` v1.4 — topic hub entries by type (hub, subtopic, tag); optional `Primär-Hub` field guides retrieval and is never written; new rule for setting 1–3 topics, narrow use of an AI evaluation hub
+- `SKILL.md` v1.2/v1.3 — three-active limit dropped in favour of the Cockpit's Focus limit; maturity level ✅ Umgesetzt added
 - `ROADMAP.md` — Stage 1 runs on the scheduled task from the start (Thursday 06:10 Europe/Zurich) instead of manual runs; the gate is scored by a one-shot evaluation task the day after the last weekly review of the window; Stage 2 shrinks to regular operation, weekly integration and release
 
 ## [1.1.0] - 2026-10-05

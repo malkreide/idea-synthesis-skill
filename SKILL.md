@@ -14,7 +14,7 @@ description: >
   ohne Seed (→ idea-serendipity).
 ---
 
-# Idea Synthesis Skill (v1.1)
+# Idea Synthesis Skill (v1.4)
 
 Pull, nicht push: Dieser Skill startet **immer von einem Seed** – einem bestehenden
 Idea-Cockpit-Eintrag oder einem konkret formulierten Problem – und holt gezielt das aus
@@ -34,7 +34,7 @@ der Vorlage anzulegen. Nie IDs raten oder aus früheren Sessions übernehmen.
 | Schlüssel in `config.yml` | Datenbank | Rolle in der Synthese |
 |---|---|---|
 | `notion.idea_cockpit` | 💡 Idea Cockpit | Seed-Quelle, Duplikat-Check, Ziel fürs Rückschreiben |
-| `notion.themen_hub` | Themen-Hub | Brücke: von Thema zu Papers, Tools, Ideen, People |
+| `notion.themen_hub` | Themen-Hub | Brücke: von Thema zu Papers, Tools, Ideen, People. Falls vorhanden Feld `Typ`: Hub \| Subthema \| Tag |
 | `notion.ai_tools` | AI-Tools | Was existiert bereits als Werkzeug |
 | `notion.source_library` | 📚 Source Library | Mechanismen und Evidenz (gross – nie ganz laden) |
 | `notion.fragmente` | Fragmente | Rohe Teilgedanken, die zum Seed passen (optional) |
@@ -48,7 +48,7 @@ Vor dem ersten Schreibvorgang einer Session das Schema der Ziel-DB mit `notion-f
 ```
 Titel                 TITLE
 Idee                  TEXT      – Kurzbeschrieb
-Reifegrad             SELECT    – 🌱 Funke | 🧩 Konzept | 🗺️ Plan | 🚀 Aktiv | ❄️ Eingefroren
+Reifegrad             SELECT    – 🌱 Funke | 🧩 Konzept | 🗺️ Plan | 🚀 Aktiv | ✅ Umgesetzt | ❄️ Eingefroren
 Bereich               SELECT    – Optionen aus config.yml → cockpit.bereiche
 Energie               SELECT    – ⚡ Hoch | 🔋 Mittel | 🪫 Niedrig
 Nächster Schritt      TEXT      – Pflicht ab 🧩 Konzept, leer bei Funken
@@ -59,6 +59,8 @@ Machbarkeit           NUMBER    – 1–5
 Lernwert              NUMBER    – 1–5
 Evidenz               NUMBER    – 1–5
 Priority Score        FORMULA   – read-only, aus den vier Zahlen
+Primär-Hub            FORMULA   – optional, read-only, genau ein Hub, aus «Themen» berechnet; leer = unklar
+Primär-Hub (manuell)  RELATION  – optional, Handkorrektur des Users, geht der Formel vor; der Skill setzt sie nie
 Relationen            AI-Tools · Papers & Ressourcen · Themen · Fragmente · Inspiriert von (People)
                       · optionale Projekt-DBs · Related Idea Cockpit · Parent item / Sub-item
 ```
@@ -123,8 +125,13 @@ Referenzlauf 04.10.2026 (Seed «Maieutic», Bildungskontext): 45 Einträge, 14 A
    - (b) falls leer – im Cockpit häufig – die **Themen-Relationen der am Seed verknüpften
      Papers und Tools** (Quellen-DBs sind meist besser mit dem Hub verdrahtet als das Cockpit);
    - (c) erst dann `notion-ai-search` im Themen-Hub.
-   Bis zu 3 Themen per SQL laden (Name, Fokus, Beschreibung, Anzahl Relationen). Fokus
-   «Kernthema» bevorzugen, «Archiv» ignorieren.
+   Bis zu 3 Themen per SQL laden (Name, Typ, Fokus, Beschreibung, Anzahl Relationen). `Typ`
+   «Hub» zuerst, dann «Subthema» (enger, oft treffender); «Tag» nur als Zusatzfilter. Fokus
+   «Archiv» ignorieren.
+   Hat der Seed mehrere Hubs, zeigt der **Primär-Hub** (falls vorhanden), welcher führt.
+   Das Feld ist per SQL nicht lesbar. Prüfen über `mode: "rows"` mit einem Formel-Filter auf den Hub-Namen
+   (`propertyType: "formula"`, `operator: "any"`, `resultFilter` vom Typ `text` mit
+   `string_is`). Ist er leer, alle Hubs des Seeds gleich behandeln.
 2. **Source Library** – max. 10 neue. `notion-ai-search` mit Problem-Satz, dann die besten
    5–6 per SQL-Batch laden (Title, Summary, Typ, Source Quality, Reading Status, Keep as
    Reference, Notes). Eine Zusammenfassung genügt als Mechanismus-Quelle; Reading Status
@@ -267,12 +274,18 @@ Modus 1 (Seed anreichern)** – so kann der Seed auf die neuen URLs verlinken.
   Bewertung), Liste der abgeleiteten Funken mit Links, ergänzten Relationen, Verworfenem.
   Bestehenden Inhalt nie überschreiben.
 - `update_properties`: Relationen **nur hinzufügen, nie entfernen** – bestehende Werte
-  mitgeben. Immer auch **Themen** setzen (Cockpit-Einträge haben sie oft nicht) und
+  mitgeben. **Themen** ergänzen, falls leer oder lückenhaft (Regel unten), und
   **Related Idea Cockpit** auf alle neuen Funken und gefundenen Nachbarn (Relation von
   beiden Seiten setzen).
 - Leere Zahlenfelder mit den Scores füllen; befüllte Felder nicht überschreiben.
 - Reifegrad **nicht** anheben. Ausnahme: User wählt einen Kandidaten explizit als Richtung
   → Nächster Schritt eintragen und 🧩 Konzept **vorschlagen**, Wechsel nur auf Bestätigung.
+
+**Themen setzen (beide Modi):** 1–3 Einträge, die den Hauptbeitrag treffen, davon mindestens
+ein `Typ` Hub. Nicht alle Themen der kombinierten Quellen übernehmen. Ein Hub für
+KI-Evaluation passt nur, wenn die Idee selbst Modelle oder KI-Systeme prüft, nicht bei
+Wirkungsstudien im Unterricht. `Primär-Hub` rechnet sich danach selbst und wird nie
+geschrieben; wirkt er falsch, im Kurzbericht nennen.
 
 Relationen als JSON-Array von Page-URLs; Multi-Selects als Array; Zahlen als Zahl. Bei
 Fehlern das Schema erneut laden, nicht raten.
@@ -299,8 +312,9 @@ Kandidaten.
 5. **Leer ist ein Ergebnis.** Liefert eine DB nichts Brauchbares, das sagen – das ist
    selbst eine Erkenntnis fürs Weekly.
 6. **Widget-Grenzen:** max. 2 Fragen pro Aufruf, max. 4 Optionen pro Frage, immer per Widget.
-7. **Cockpit-Regeln gelten weiter:** 3-Aktiv-Limit, kein Nächster Schritt bei Funken,
-   kein Löschen ohne Bestätigung.
+7. **Cockpit-Regeln gelten weiter:** Focus-Limit des Idea Cockpit (`Focus` setzt der Skill
+   nie), kein Nächster Schritt bei Funken, kein Löschen ohne Bestätigung. Ein 3-Aktiv-Limit
+   gibt es nicht mehr.
 8. **Schweizer Rechtschreibung**, kein ß.
 
 ---
@@ -316,7 +330,7 @@ Kandidaten.
   ohne gelesene People-Seite setzen
 - ❌ Mehr als 5 Kandidaten präsentieren; mehr als 4 Optionen in eine Widget-Frage packen
 - ❌ Ohne Freigabe schreiben; bestehenden Seiteninhalt überschreiben; Relationen entfernen
-- ❌ Reifegrad eigenmächtig anheben oder einen vierten 🚀 Aktiv-Eintrag erzeugen
+- ❌ Reifegrad eigenmächtig anheben oder `Focus` setzen
 - ❌ «Nächster Schritt» als Property bei einem Funken (gehört als «Möglicher nächster
   Schritt» in den Seiteninhalt)
 - ❌ Tag oder Icon vergessen – damit ist der Erfolg nicht mehr messbar
@@ -380,6 +394,11 @@ auf Bestätigung
 
 ## Changelog
 
+- **v1.4 (24.12.2026)** – Themen-Hub mit Feld `Typ`; Primär-Hub als Lesehilfe beim Einstieg,
+  nie geschrieben; Regel für 1–3 Themen und enge Auslegung des Hubs für KI-Evaluation.
+- **v1.3 (31.10.2026)** – Reifegrad-Liste um ✅ Umgesetzt ergänzt.
+- **v1.2 (31.10.2026)** – 3-Aktiv-Limit gestrichen; Verweis auf das Focus-Limit des Idea
+  Cockpit; der Skill setzt `Focus` nie.
 - **v1.1 (05.10.2026)** – nach Referenzlauf: Budget zählt nur neue Einträge; Widget-Grenzen
   (2 Fragen, 4 Optionen) und Zwei-Fragen-Freigabe; Operator F liest People-Seiten,
   Rollen-Ableitung gekennzeichnet, «Inspiriert von» nur bei dokumentierter Position;
