@@ -62,6 +62,8 @@ Turn the spark «Letter template generator» into a concept.
 
 The skill loads the seed and its linked entries, retrieves candidates from each database, applies the operators, presents 3–5 scored candidates with provenance, and asks two questions: which candidates to create as new sparks, and whether to enrich the seed. Nothing is written to Notion before that approval.
 
+A measurement plan for the original goal belongs in the seed. An independent solution can become a new spark. The preview identifies duplicates, attributes user proposals and gives each unproven claim a low evidence score and a concrete test. Creating sparks and editing the seed require separate approvals.
+
 ## How it works
 
 | Step | What happens |

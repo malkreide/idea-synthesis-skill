@@ -14,7 +14,7 @@ description: >
   ohne Seed (→ idea-serendipity).
 ---
 
-# Idea Synthesis Skill (v1.4)
+# Idea Synthesis Skill (v1.4.1)
 
 Pull, nicht push: Dieser Skill startet **immer von einem Seed** – einem bestehenden
 Idea-Cockpit-Eintrag oder einem konkret formulierten Problem – und holt gezielt das aus
@@ -195,23 +195,33 @@ Operator ist ein normales Ergebnis, kein Grund zum Erfinden.
 
 ### Schritt 3 – Bewertung und Auswahl
 
-1. **Duplikat-Check**: Jeden Kandidaten gegen die Cockpit-Nachbarn aus Schritt 1 halten.
-   Identisch → verwerfen. Nahe verwandt → behalten, aber als «Weiterentwicklung von …»
-   kennzeichnen.
+1. **Duplikat-Check**: Prüfe alle ausdrücklich vorgegebenen Kandidaten vor der Auswahl.
+   Vergleiche sie mit den Cockpit-Nachbarn aus Schritt 1. Zeige echte Dubletten mit
+   Link und Grund unter «Verworfen». Kennzeichne nahe Verwandte als «Weiterentwicklung von …».
 2. **Ziel bestimmen** – jeder Kandidat ist entweder
    - **neuer Eintrag** (eigene Idee mit eigener Lösungsrichtung) oder
    - **in den Seed** (präzisiert den bestehenden Nächsten Schritt – z. B. ein Mess- oder
      Evaluationsdesign, eine Architekturentscheidung, eine Partnerliste).
+
+   Beschreibt der Seed erst das Problem, behandle jeden eigenständigen Lösungsweg als
+   Kandidaten für einen neuen Funken. Ein Messplan für das bestehende Ziel gehört in
+   den Seed. Wenn die Anmeldung zu lange dauert, ergänzt eine Zeitmessung den Seed.
+   Eine Voranmeldung per Formular ist ein eigener Lösungsweg.
 3. **Scoring** mit den vier Cockpit-Zahlen (1–5), damit das Rückschreiben direkt passt:
    - Strategischer Wert – Nutzen für den Bereich; Hebel gemäss `config.yml → scoring_context`
    - Machbarkeit – mit vorhandenen Tools (Status Using/Mastered) und Constraints
    - Lernwert – was lernt der User, auch wenn es scheitert
-   - Evidenz – gelesene Primärquellen hoch, «To Read» und Praxispositionen tiefer
+   - Evidenz – gelesene Primärquellen hoch, «To Read» und Praxispositionen tiefer.
+     Kennzeichne unbelegte Wirkung als **Hypothese** mit tiefem Evidenzwert und
+     einem konkreten Prüfschritt. Ein vorhandenes Werkzeug belegt keine Wirkung.
 4. Zusätzlich: **Datenschutz** 🟢 / 🟡 / 🔴 (Personendaten, Cloud-Verarbeitung,
    besonders schützenswerte Daten) und **Aufwand** S / M / L.
 5. Top 3–5 behalten, davon **höchstens 4 mit Ziel «neuer Eintrag»** (Widget-Grenze). Jeder
    Kandidat braucht einen **Provenienz-Block**: welche Einträge (URLs) mit welchem Operator
-   kombiniert wurden. Ohne Provenienz kein Kandidat.
+   kombiniert wurden. Bei einem Vorschlag des Nutzers nenne den Auftrag als Herkunft
+   und verlinke den Seed. In Fall B verlinke den passenden abgerufenen Eintrag.
+   Erfinde keine Quelle oder Relation. Fehlt jeder Bezug mit URL, melde die Lücke
+   separat. Ohne Provenienz kein Kandidat.
 
 ### Schritt 4 – Präsentation und Freigabe
 
@@ -230,6 +240,8 @@ Retrieval: <n> Themen · <n> Papers · <n> Tools · <n> Ideen · <n> Fragmente �
 ### 1 · <Kandidat-Titel>
 Kern: <2 Sätze>
 Kombination: [Paper X](url) × [Tool Y](url) – Operator A, dann B
+Bei Nutzervorschlägen: Herkunft aus dem Auftrag, Bezug und Link zum Seed oder zur Quelle
+Bei unbelegter Wirkung: Hypothese und konkreter Prüfschritt
 Warum jetzt: <1 Satz>
 Risiko / Stresstest: <1 Satz, Bezug auf Operator F>
 Ziel: neuer Eintrag | in den Seed
@@ -251,8 +263,11 @@ Danach **zwei Fragen in einem Widget-Aufruf**, je max. 4 Optionen:
 
 ### Schritt 5 – Rückschreiben
 
-Nie ohne Freigabe aus Schritt 4. **Reihenfolge: zuerst Modus 2 (Funken anlegen), dann
-Modus 1 (Seed anreichern)** – so kann der Seed auf die neuen URLs verlinken.
+Die Freigaben aus Schritt 4 gelten getrennt. Lege nur ausgewählte Funken an und ändere
+den Seed nur im ausdrücklich gewählten Umfang. «Nur Relationen» erlaubt ausschliesslich
+zusätzliche Verknüpfungen am Seed. Bei unklarer Zustimmung vor dem Schreiben nachfragen.
+Sind beide Schritte freigegeben, lege zuerst die Funken an und ergänze dann den Seed
+um die neuen Links.
 
 **Modus 2 – neuer Eintrag pro gewähltem Kandidaten** (`notion-create-pages`, alle in einem Aufruf)
 - Icon aus `config.yml` · Reifegrad **🌱 Funke** (🧩 nur, wenn Problem + Lösungsrichtung klar
@@ -395,6 +410,9 @@ auf Bestätigung
 
 ## Changelog
 
+- **v1.4.1 (27.12.2026)** – Messpläne dem Seed zuordnen, eigenständige Lösungen einzeln
+  prüfen und als Hypothesen mit Herkunft und Prüfschritt ausweisen, solange die Wirkung
+  offen ist. Neue Funken und Änderungen am Seed getrennt freigeben.
 - **v1.4 (24.12.2026)** – Themen-Hub mit Feld `Typ`; Primär-Hub als Lesehilfe beim Einstieg,
   nie geschrieben; Regel für 1–3 Themen und enge Auslegung des Hubs für KI-Evaluation.
 - **v1.3 (31.10.2026)** – Reifegrad-Liste um ✅ Umgesetzt ergänzt.

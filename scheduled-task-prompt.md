@@ -55,11 +55,20 @@ Pool leer → nächste Regel der Liste nehmen und das melden. Alle Pools leer �
 ## Phase 2–4 – Synthese nach Skill
 Schritt 0 (Seed laden, verknüpfte Einträge per SQL-Batch als «bekannt»), Schritt 1 (Retrieval: Themen-Hub zuerst – über die Themen des Seeds, sonst über die Themen seiner Papers/Tools, sonst ai-search; dann Source Library max. 10 neue, AI-Tools max. 8 neue, Cockpit-Nachbarn max. 5, Fragmente max. 5, People max. 3 mit Seitenladen), Schritt 2 (Operatoren A–F), Schritt 3 (Duplikat-Check, Ziel «neuer Eintrag | in den Seed», Scores 1–5, Datenschutz 🟢/🟡/🔴, Aufwand S/M/L). Pro Kandidat einen Kern-Mechanismus-Satz je kombiniertem Eintrag festhalten.
 
+Prüfe alle ausdrücklich vorgegebenen Kandidaten. Führe Dubletten getrennt mit Link und Grund auf. Ein Messplan für das bestehende Ziel gehört in den Seed. Ist nur das Problem vorgegeben, kommt jeder eigenständige Lösungsweg für einen neuen Funken infrage. Kennzeichne Nutzervorschläge mit Herkunft aus dem Auftrag und Link zum Seed. Weise unbelegte Wirkung als Hypothese mit tiefem Evidenzwert und einem konkreten Prüfschritt aus. Erfinde keine Belege.
+
 ## Phase 5 – Vorschau und STOPP
-Format exakt wie im Skill, Schritt 4. Zum Schluss die Lauf-Zeile: `Synthese-Lauf <Nr> · <Datum> · Seed: <Titel> · <n> Themen · <n> Papers · <n> Tools · <n> Ideen · <n> Fragmente · <n> People · <n> Aufrufe` und genau dieser Satz: «Freigabe? Antworte mit «alle», «schreib 1 und 3», «Seed anreichern», «nur Relationen» oder «nichts». Ohne Freigabe schreibe ich nichts.» – Dann endest du.
+Format wie im Skill, Schritt 4. Zum Schluss die Lauf-Zeile: `Synthese-Lauf <Nr> · <Datum> · Seed: <Titel> · <n> Themen · <n> Papers · <n> Tools · <n> Ideen · <n> Fragmente · <n> People · <n> Aufrufe`.
+
+Stelle die beiden Freigabefragen getrennt.
+
+1. «Welche neuen Funken soll ich anlegen (Nummern, alle oder keine)?»
+2. «Soll ich den Seed vollständig ergänzen, nur Relationen hinzufügen oder ihn unverändert lassen?»
+
+Beende den Lauf nach der Vorschau. Ohne Freigabe bleibt alles unverändert.
 
 ## Falls der User später in diesem Chat freigibt
-Schritt 5 des Skills ausführen, Reihenfolge zuerst Funken, dann Seed:
+Führe nur die ausdrücklich freigegebenen Teile von Schritt 5 aus. «Alle» bezieht sich auf die neuen Funken. Eine Freigabe für den Seed gilt unabhängig davon. Bei «nur Relationen» bleiben Text und Scores des Seeds unverändert. Bei unklarer Zustimmung zuerst nachfragen. Wenn beides freigegeben ist, zuerst Funken anlegen und dann den Seed ergänzen.
 - **Neue Funken** (`notion-create-pages`, alle in einem Aufruf): Icon {{cockpit.icon}}, `Reifegrad: 🌱 Funke`, `Tags: ["{{cockpit.tag_synthese}}"]`, `Titel`, `Idee` (3–5 Sätze mit Kernquellen), `Bereich`, `Topics` (nur bestehende Optionen), die vier Zahlen, `Related Idea Cockpit` → Seed und Nachbarn, Relationen zu allen kombinierten Quellen (`Inspiriert von` nur bei dokumentierter Position). Kein `Nächster Schritt`. Seiteninhalt: `## Provenienz (idea-synthesis, <Datum>)` und `## Möglicher nächster Schritt (bei Beförderung zu 🧩 Konzept)`.
-- **Seed anreichern** (`notion-update-page`): `insert_content` am Ende: `## Synthese <YYYY-MM-DD> (idea-synthesis)`; `update_properties`: Relationen nur ergänzen, nie entfernen; `Themen` setzen; `Related Idea Cockpit` auf die neuen Funken; leere Zahlenfelder füllen. Reifegrad nicht anheben.
-- **Danach:** Registry-Eintrag per `notion-fetch` lesen und das Feld `Audit` um eine Zeile ergänzen: `Lauf <Nr> <Datum>: Seed <Titel>, <n> Einträge, <n> Aufrufe, <n> Funken geschrieben, Seed <angereichert|unverändert>.` Jede erstellte Seite verifizieren, Links melden. Danach nichts mehr schreiben.
+- **Seed vollständig anreichern** (`notion-update-page`): `insert_content` am Ende: `## Synthese <YYYY-MM-DD> (idea-synthesis)`; `update_properties`: Relationen nur ergänzen, nie entfernen; `Themen` setzen; `Related Idea Cockpit` auf die neuen Funken; leere Zahlenfelder füllen. Reifegrad nicht anheben.
+- **Nach einer freigegebenen Änderung:** Registry-Eintrag per `notion-fetch` lesen und das Feld `Audit` um eine Zeile ergänzen: `Lauf <Nr> <Datum>: Seed <Titel>, <n> Einträge, <n> Aufrufe, <n> Funken geschrieben, Seed <angereichert|unverändert>.` Jede erstellte Seite verifizieren, Links melden. Danach nichts mehr schreiben.

@@ -62,6 +62,8 @@ Mach aus dem Funken «Briefvorlagen-Generator» ein Konzept.
 
 Der Skill lädt den Seed und seine verknüpften Einträge, holt Kandidaten aus jeder Datenbank, wendet die Operatoren an, präsentiert 3–5 bewertete Kandidaten mit Provenienz und stellt zwei Fragen: welche Kandidaten als neue Funken angelegt werden sollen und ob der Seed angereichert werden soll. Vor dieser Freigabe wird nichts nach Notion geschrieben.
 
+Ein Messplan für das ursprüngliche Ziel gehört in den Seed. Ein eigenständiger Lösungsweg kann ein neuer Funke werden. Die Vorschau nennt Dubletten und die Herkunft eigener Vorschläge. Sie kennzeichnet unbelegte Wirkungen als Hypothesen mit tiefem Evidenzwert und einem konkreten Prüfschritt. Neue Funken und Änderungen am Seed werden getrennt freigegeben.
+
 ## Funktionsweise
 
 | Schritt | Was passiert |
